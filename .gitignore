@@ -1,0 +1,92 @@
+# ============================================================
+# Alexsys SOC Platform — .gitignore
+# GitHub ne stocke que le code, pas les données ni les outputs
+# ============================================================
+
+# ── Environnements Python ────────────────────────────────────
+projet_soc/venv/
+projet_soc/Lib/
+projet_soc/Scripts/
+projet_soc/Include/
+projet_soc/share/
+projet_soc/etc/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# ── Outputs générés (trop volumineux pour GitHub) ───────────
+projet_soc/*/output/
+projet_soc/output/
+
+# ── Données brutes (datasets lourds) ────────────────────────
+projet_soc/agent1_ingestion/datas/EDR-IDS/*.csv
+projet_soc/agent1_ingestion/datas/SIEM/synthetic_soc_logs.json
+projet_soc/agent1_ingestion/output/
+projet_soc/agent1_ingestion/logs/
+
+# ── Données CTI sensibles (licences / données personnelles) ──
+projet_soc/agent1_ingestion/datas/Breach_DB/
+projet_soc/agent1_ingestion/datas/Dark_Web/
+projet_soc/agent1_ingestion/datas/Cti/
+
+# ── Fichiers de données volumineux ───────────────────────────
+*.parquet
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.hdf5
+*.npz
+*.npy
+*.pcap
+*.pcapng
+
+# ── Logs ─────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Variables d'environnement / Secrets ─────────────────────
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ── IDE ──────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Fichiers temporaires Python ───────────────────────────────
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+pyrightconfig.json
+
+# ── Jupyter ──────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── Fichiers de cache ─────────────────────────────────────────
+abuseipdb_cache.json
+*.cache
+
+# ── Modèles ML entraînés (à régénérer) ───────────────────────
+baselines_agent4*.pkl
+phase3_merged_transformers.pkl
+transformers_agent3.pkl
+
+# ── Docker volumes locaux ────────────────────────────────────
+kafka_data/
+soc_output/

@@ -1,0 +1,10 @@
+udp       53
+udp       68
+tcp       53
+tcp       22
+tcp       21
+tcp       23
+tcp       25
+tcp       445
+tcp       3389
+udp       3389

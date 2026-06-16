@@ -1,0 +1,117 @@
+version: "3.8"
+
+# =============================================================
+# SOC PROJECT — Full Stack Orchestration
+# Agents: 1 (Ingestion)  2 (Cleaning/ML)  Kafka KRaft
+# Communication: REST API + shared FileSystem volume
+# =============================================================
+
+networks:
+  soc_network:
+    driver: bridge
+    # Agents resolve each other by service name: http://agent2:8002
+
+volumes:
+  kafka_data:
+    driver: local
+  soc_output:
+    # Shared output volume — both agents read/write Agent 1's Parquet
+    # and Agent 2's manifest (agent2_status.json) from the same path.
+    driver: local
+
+services:
+
+  # ── Kafka KRaft (no Zookeeper) ────────────────────────────
+  kafka:
+    image: apache/kafka:latest
+    container_name: soc-kafka-kraft
+    hostname: kafka
+    networks:
+      - soc_network
+    ports:
+      - "9092:9092"
+      - "9093:9093"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      # Inside the network agents reach kafka:9092; outside use localhost:9092
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://kafka:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 1
+      KAFKA_NUM_PARTITIONS: 6
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_RETENTION_HOURS: 168
+      KAFKA_LOG_SEGMENT_BYTES: 536870912
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG4J_ROOT_LOGLEVEL: WARN
+      CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1 || exit 1"
+      interval: 15s
+      timeout: 10s
+      retries: 12
+      start_period: 30s
+    restart: on-failure
+
+  # ── Agent 1 — Data Ingestion & ECS Parsing ────────────────
+  agent1:
+    build:
+      context: ./projet_soc/agent1_ingestion
+      dockerfile: Dockerfile
+    container_name: soc-agent1
+    hostname: agent1
+    networks:
+      - soc_network
+    ports:
+      - "8001:8001"
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      AGENT2_URL: http://agent2:8002        # Agent 1 notifies Agent 2 via POST /api/v1/trigger
+      AGENT1_PORT: "8001"
+    volumes:
+      - soc_output:/app/output              # shared output — Agent 2 reads from here
+      - ./projet_soc/agent1_ingestion/datas:/app/datas:ro   # data files (read-only)
+    depends_on:
+      agent2:                               # Agent 2 API must be up before Agent 1 starts
+        condition: service_started
+    restart: "no"                           # Agent 1 runs once then exits — do NOT restart
+
+  # ── Agent 2 — Intelligent Cleaning ML/DL & LQS ────────────
+  agent2:
+    build:
+      context: ./projet_soc/agent2_cleaning
+      dockerfile: Dockerfile
+    container_name: soc-agent2
+    hostname: agent2
+    networks:
+      - soc_network
+    ports:
+      - "8002:8002"                         # exposed for Agent 1, Agent 3, Agent 5
+    environment:
+      AGENT1_URL: http://agent1:8001
+      AGENT3_URL: http://agent3:8003        # Agent 3 polls GET /api/v1/status
+      AGENT2_PORT: "8002"
+      DRIFT_THRESHOLD: "0.30"              # override at deploy time for prod tuning
+    volumes:
+      - soc_output:/app/output              # reads Agent 1 Parquet, writes manifest
+      - ./projet_soc/agent1_ingestion/output/agent1_consolidated:/app/data_input:ro  # 3.8M rows parquet
+    depends_on:
+      kafka:
+        condition: service_healthy
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 20s

@@ -1,0 +1,626 @@
+{
+  "Events": {
+    "Event": [
+      {
+        "@xmlns": "http://schemas.microsoft.com/win/2004/08/events/event",
+        "System": {
+          "Provider": {
+            "@Name": "Microsoft-Windows-Sysmon",
+            "@Guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}"
+          },
+          "EventID": "10",
+          "Version": "3",
+          "Level": "4",
+          "Task": "10",
+          "Opcode": "0",
+          "Keywords": "0x8000000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2020-10-05T20:43:58.3517448Z"
+          },
+          "EventRecordID": "2164886",
+          "Correlation": null,
+          "Execution": {
+            "@ProcessID": "5424",
+            "@ThreadID": "6708"
+          },
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "Computer": "LAPTOP-JU4M3I0E",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "RuleName"
+            },
+            {
+              "@Name": "UtcTime",
+              "#text": "2020-10-05 20:43:58.350"
+            },
+            {
+              "@Name": "SourceProcessGUID",
+              "#text": "{00247c92-858e-5f7b-0000-00106b29202b}"
+            },
+            {
+              "@Name": "SourceProcessId",
+              "#text": "27356"
+            },
+            {
+              "@Name": "SourceThreadId",
+              "#text": "4732"
+            },
+            {
+              "@Name": "SourceImage",
+              "#text": "C:\\Users\\bouss\\Downloads\\UACME-3.2.6\\Source\\Akagi\\output\\x64\\Debug\\Akagi_64.exe"
+            },
+            {
+              "@Name": "TargetProcessGUID",
+              "#text": "{00247c92-82a5-5f7b-0000-0010c89f0a2b}"
+            },
+            {
+              "@Name": "TargetProcessId",
+              "#text": "19072"
+            },
+            {
+              "@Name": "TargetImage",
+              "#text": "C:\\Windows\\System32\\cmd.exe"
+            },
+            {
+              "@Name": "GrantedAccess",
+              "#text": "0x1410"
+            },
+            {
+              "@Name": "CallTrace",
+              "#text": "C:\\windows\\SYSTEM32\\ntdll.dll+9c534|C:\\windows\\System32\\KERNELBASE.dll+305fe|C:\\windows\\SYSTEM32\\OPENGL32.dll+e56db|C:\\windows\\SYSTEM32\\OPENGL32.dll+e61b9|C:\\windows\\SYSTEM32\\OPENGL32.dll+2989b|C:\\windows\\SYSTEM32\\OPENGL32.dll+2aa69|C:\\windows\\SYSTEM32\\OPENGL32.dll+44f79|C:\\windows\\SYSTEM32\\OPENGL32.dll+44335|C:\\windows\\System32\\gdi32full.dll+75989|C:\\Users\\bouss\\Downloads\\UACME-3.2.6\\Source\\Akagi\\output\\x64\\Debug\\Akagi_64.exe+1d90b|C:\\Users\\bouss\\Downloads\\UACME-3.2.6\\Source\\Akagi\\output\\x64\\Debug\\Akagi_64.exe+1dd60|C:\\Users\\bouss\\Downloads\\UACME-3.2.6\\Source\\Akagi\\output\\x64\\Debug\\Akagi_64.exe+1e070|C:\\Users\\bouss\\Downloads\\UACME-3.2.6\\Source\\Akagi\\output\\x64\\Debug\\Akagi_64.exe+428d2|C:\\windows\\SYSTEM32\\VCRUNTIME140D.dll+1be5b|C:\\Users\\bouss\\Downloads\\UACME-3.2.6\\Source\\Akagi\\output\\x64\\Debug\\Akagi_64.exe+3dcd6|C:\\windows\\SYSTEM32\\ntdll.dll+a11cf|C:\\windows\\SYSTEM32\\ntdll.dll+6a209|C:\\windows\\SYSTEM32\\ntdll.dll+9fe3e|C:\\Users\\bouss\\Downloads\\UACME-3.2.6\\Source\\Akagi\\output\\x64\\Debug\\Akagi_64.exe+1d29d|C:\\windows\\System32\\KERNEL32.DLL+17bd4|C:\\windows\\SYSTEM32\\ntdll.dll+6ce51"
+            }
+          ]
+        }
+      },
+      {
+        "@xmlns": "http://schemas.microsoft.com/win/2004/08/events/event",
+        "System": {
+          "Provider": {
+            "@Name": "Microsoft-Windows-Sysmon",
+            "@Guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}"
+          },
+          "EventID": "10",
+          "Version": "3",
+          "Level": "4",
+          "Task": "10",
+          "Opcode": "0",
+          "Keywords": "0x8000000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2020-10-05T20:43:58.3901903Z"
+          },
+          "EventRecordID": "2164887",
+          "Correlation": null,
+          "Execution": {
+            "@ProcessID": "5424",
+            "@ThreadID": "6708"
+          },
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "Computer": "LAPTOP-JU4M3I0E",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "RuleName"
+            },
+            {
+              "@Name": "UtcTime",
+              "#text": "2020-10-05 20:43:58.389"
+            },
+            {
+              "@Name": "SourceProcessGUID",
+              "#text": "{00247c92-5b27-5f74-0000-001045f11200}"
+            },
+            {
+              "@Name": "SourceProcessId",
+              "#text": "11640"
+            },
+            {
+              "@Name": "SourceThreadId",
+              "#text": "25568"
+            },
+            {
+              "@Name": "SourceImage",
+              "#text": "C:\\windows\\system32\\svchost.exe"
+            },
+            {
+              "@Name": "TargetProcessGUID",
+              "#text": "{00247c92-858e-5f7b-0000-00106b29202b}"
+            },
+            {
+              "@Name": "TargetProcessId",
+              "#text": "27356"
+            },
+            {
+              "@Name": "TargetImage",
+              "#text": "C:\\windows\\explorer.exe"
+            },
+            {
+              "@Name": "GrantedAccess",
+              "#text": "0x1014c0"
+            },
+            {
+              "@Name": "CallTrace",
+              "#text": "C:\\windows\\SYSTEM32\\ntdll.dll+9c534|c:\\windows\\system32\\appinfo.dll+36f8|C:\\windows\\System32\\RPCRT4.dll+76a53|C:\\windows\\System32\\RPCRT4.dll+1ecb|C:\\windows\\System32\\RPCRT4.dll+54998|C:\\windows\\System32\\RPCRT4.dll+2c951|C:\\windows\\System32\\RPCRT4.dll+2c4a0|C:\\windows\\System32\\RPCRT4.dll+1a6bf|C:\\windows\\System32\\RPCRT4.dll+19d1a|C:\\windows\\System32\\RPCRT4.dll+19301|C:\\windows\\System32\\RPCRT4.dll+18d6e|C:\\windows\\System32\\RPCRT4.dll+169a5|C:\\windows\\SYSTEM32\\ntdll.dll+333ed|C:\\windows\\SYSTEM32\\ntdll.dll+34142|C:\\windows\\System32\\KERNEL32.DLL+17bd4|C:\\windows\\SYSTEM32\\ntdll.dll+6ce51"
+            }
+          ]
+        }
+      },
+      {
+        "@xmlns": "http://schemas.microsoft.com/win/2004/08/events/event",
+        "System": {
+          "Provider": {
+            "@Name": "Microsoft-Windows-Sysmon",
+            "@Guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}"
+          },
+          "EventID": "10",
+          "Version": "3",
+          "Level": "4",
+          "Task": "10",
+          "Opcode": "0",
+          "Keywords": "0x8000000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2020-10-05T20:43:58.3946402Z"
+          },
+          "EventRecordID": "2164888",
+          "Correlation": null,
+          "Execution": {
+            "@ProcessID": "5424",
+            "@ThreadID": "6708"
+          },
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "Computer": "LAPTOP-JU4M3I0E",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "RuleName"
+            },
+            {
+              "@Name": "UtcTime",
+              "#text": "2020-10-05 20:43:58.393"
+            },
+            {
+              "@Name": "SourceProcessGUID",
+              "#text": "{00247c92-5b27-5f74-0000-001045f11200}"
+            },
+            {
+              "@Name": "SourceProcessId",
+              "#text": "11640"
+            },
+            {
+              "@Name": "SourceThreadId",
+              "#text": "25568"
+            },
+            {
+              "@Name": "SourceImage",
+              "#text": "C:\\windows\\system32\\svchost.exe"
+            },
+            {
+              "@Name": "TargetProcessGUID",
+              "#text": "{00247c92-858e-5f7b-0000-00106b29202b}"
+            },
+            {
+              "@Name": "TargetProcessId",
+              "#text": "27356"
+            },
+            {
+              "@Name": "TargetImage",
+              "#text": "C:\\windows\\explorer.exe"
+            },
+            {
+              "@Name": "GrantedAccess",
+              "#text": "0x1014c0"
+            },
+            {
+              "@Name": "CallTrace",
+              "#text": "C:\\windows\\SYSTEM32\\ntdll.dll+9c534|c:\\windows\\system32\\appinfo.dll+36f8|C:\\windows\\System32\\RPCRT4.dll+76a53|C:\\windows\\System32\\RPCRT4.dll+1ecb|C:\\windows\\System32\\RPCRT4.dll+54998|C:\\windows\\System32\\RPCRT4.dll+2c951|C:\\windows\\System32\\RPCRT4.dll+2c4a0|C:\\windows\\System32\\RPCRT4.dll+1a6bf|C:\\windows\\System32\\RPCRT4.dll+19d1a|C:\\windows\\System32\\RPCRT4.dll+19301|C:\\windows\\System32\\RPCRT4.dll+18d6e|C:\\windows\\System32\\RPCRT4.dll+169a5|C:\\windows\\SYSTEM32\\ntdll.dll+333ed|C:\\windows\\SYSTEM32\\ntdll.dll+34142|C:\\windows\\System32\\KERNEL32.DLL+17bd4|C:\\windows\\SYSTEM32\\ntdll.dll+6ce51"
+            }
+          ]
+        }
+      },
+      {
+        "@xmlns": "http://schemas.microsoft.com/win/2004/08/events/event",
+        "System": {
+          "Provider": {
+            "@Name": "Microsoft-Windows-Sysmon",
+            "@Guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}"
+          },
+          "EventID": "1",
+          "Version": "5",
+          "Level": "4",
+          "Task": "1",
+          "Opcode": "0",
+          "Keywords": "0x8000000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2020-10-05T20:43:58.4502396Z"
+          },
+          "EventRecordID": "2164889",
+          "Correlation": null,
+          "Execution": {
+            "@ProcessID": "5424",
+            "@ThreadID": "6708"
+          },
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "Computer": "LAPTOP-JU4M3I0E",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "RuleName"
+            },
+            {
+              "@Name": "UtcTime",
+              "#text": "2020-10-05 20:43:58.449"
+            },
+            {
+              "@Name": "ProcessGuid",
+              "#text": "{00247c92-858e-5f7b-0000-00105241202b}"
+            },
+            {
+              "@Name": "ProcessId",
+              "#text": "18404"
+            },
+            {
+              "@Name": "Image",
+              "#text": "C:\\Windows\\System32\\Taskmgr.exe"
+            },
+            {
+              "@Name": "FileVersion",
+              "#text": "10.0.18362.693 (WinBuild.160101.0800)"
+            },
+            {
+              "@Name": "Description",
+              "#text": "Task Manager"
+            },
+            {
+              "@Name": "Product",
+              "#text": "Microsoft\u00ab Windows\u00ab Operating System"
+            },
+            {
+              "@Name": "Company",
+              "#text": "Microsoft Corporation"
+            },
+            {
+              "@Name": "OriginalFileName",
+              "#text": "Taskmgr.exe"
+            },
+            {
+              "@Name": "CommandLine",
+              "#text": "C:\\windows\\system32\\taskmgr.exe"
+            },
+            {
+              "@Name": "CurrentDirectory",
+              "#text": "C:\\windows\\system32\\"
+            },
+            {
+              "@Name": "User",
+              "#text": "LAPTOP-JU4M3I0E\\bouss"
+            },
+            {
+              "@Name": "LogonGuid",
+              "#text": "{00247c92-8c36-5f75-0000-002034e39103}"
+            },
+            {
+              "@Name": "LogonId",
+              "#text": "0x391e334"
+            },
+            {
+              "@Name": "TerminalSessionId",
+              "#text": "2"
+            },
+            {
+              "@Name": "IntegrityLevel",
+              "#text": "High"
+            },
+            {
+              "@Name": "Hashes",
+              "#text": "SHA1=8A4882EE93E1F23BF9241E4BA0BF7BD67F88A364,MD5=33FACAAB13A58251BF45E9AC958B15FA,SHA256=0AF6B3F8628E38B1551EC76277E482F8A2605B661F57C164C47ACEBB14B1A81B,IMPHASH=98526F50539626C2E9C93297FE2AF83B"
+            },
+            {
+              "@Name": "ParentProcessGuid",
+              "#text": "{00247c92-858e-5f7b-0000-00106b29202b}"
+            },
+            {
+              "@Name": "ParentProcessId",
+              "#text": "27356"
+            },
+            {
+              "@Name": "ParentImage",
+              "#text": "C:\\Users\\bouss\\Downloads\\UACME-3.2.6\\Source\\Akagi\\output\\x64\\Debug\\Akagi_64.exe"
+            },
+            {
+              "@Name": "ParentCommandLine",
+              "#text": "Akagi_64.exe  59 cmd.exe"
+            }
+          ]
+        }
+      },
+      {
+        "@xmlns": "http://schemas.microsoft.com/win/2004/08/events/event",
+        "System": {
+          "Provider": {
+            "@Name": "Microsoft-Windows-Sysmon",
+            "@Guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}"
+          },
+          "EventID": "10",
+          "Version": "3",
+          "Level": "4",
+          "Task": "10",
+          "Opcode": "0",
+          "Keywords": "0x8000000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2020-10-05T20:43:58.4505228Z"
+          },
+          "EventRecordID": "2164890",
+          "Correlation": null,
+          "Execution": {
+            "@ProcessID": "5424",
+            "@ThreadID": "6708"
+          },
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "Computer": "LAPTOP-JU4M3I0E",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "RuleName"
+            },
+            {
+              "@Name": "UtcTime",
+              "#text": "2020-10-05 20:43:58.449"
+            },
+            {
+              "@Name": "SourceProcessGUID",
+              "#text": "{00247c92-5b27-5f74-0000-001045f11200}"
+            },
+            {
+              "@Name": "SourceProcessId",
+              "#text": "11640"
+            },
+            {
+              "@Name": "SourceThreadId",
+              "#text": "25568"
+            },
+            {
+              "@Name": "SourceImage",
+              "#text": "C:\\windows\\system32\\svchost.exe"
+            },
+            {
+              "@Name": "TargetProcessGUID",
+              "#text": "{00247c92-858e-5f7b-0000-00105241202b}"
+            },
+            {
+              "@Name": "TargetProcessId",
+              "#text": "18404"
+            },
+            {
+              "@Name": "TargetImage",
+              "#text": "C:\\windows\\system32\\taskmgr.exe"
+            },
+            {
+              "@Name": "GrantedAccess",
+              "#text": "0x1fffff"
+            },
+            {
+              "@Name": "CallTrace",
+              "#text": "C:\\windows\\SYSTEM32\\ntdll.dll+9d8e4|C:\\windows\\System32\\KERNELBASE.dll+59e1a|C:\\windows\\System32\\KERNELBASE.dll+55ec3|C:\\windows\\System32\\KERNEL32.DLL+1c9af|c:\\windows\\system32\\appinfo.dll+2c3d|c:\\windows\\system32\\appinfo.dll+411e|C:\\windows\\System32\\RPCRT4.dll+76a53|C:\\windows\\System32\\RPCRT4.dll+1ecb|C:\\windows\\System32\\RPCRT4.dll+54998|C:\\windows\\System32\\RPCRT4.dll+2c951|C:\\windows\\System32\\RPCRT4.dll+2c4a0|C:\\windows\\System32\\RPCRT4.dll+1a6bf|C:\\windows\\System32\\RPCRT4.dll+19d1a|C:\\windows\\System32\\RPCRT4.dll+19301|C:\\windows\\System32\\RPCRT4.dll+18d6e|C:\\windows\\System32\\RPCRT4.dll+169a5|C:\\windows\\SYSTEM32\\ntdll.dll+333ed|C:\\windows\\SYSTEM32\\ntdll.dll+34142|C:\\windows\\System32\\KERNEL32.DLL+17bd4|C:\\windows\\SYSTEM32\\ntdll.dll+6ce51"
+            }
+          ]
+        }
+      },
+      {
+        "@xmlns": "http://schemas.microsoft.com/win/2004/08/events/event",
+        "System": {
+          "Provider": {
+            "@Name": "Microsoft-Windows-Sysmon",
+            "@Guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}"
+          },
+          "EventID": "10",
+          "Version": "3",
+          "Level": "4",
+          "Task": "10",
+          "Opcode": "0",
+          "Keywords": "0x8000000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2020-10-05T20:43:58.4507701Z"
+          },
+          "EventRecordID": "2164891",
+          "Correlation": null,
+          "Execution": {
+            "@ProcessID": "5424",
+            "@ThreadID": "6708"
+          },
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "Computer": "LAPTOP-JU4M3I0E",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "RuleName"
+            },
+            {
+              "@Name": "UtcTime",
+              "#text": "2020-10-05 20:43:58.450"
+            },
+            {
+              "@Name": "SourceProcessGUID",
+              "#text": "{00247c92-858e-5f7b-0000-00106b29202b}"
+            },
+            {
+              "@Name": "SourceProcessId",
+              "#text": "27356"
+            },
+            {
+              "@Name": "SourceThreadId",
+              "#text": "4732"
+            },
+            {
+              "@Name": "SourceImage",
+              "#text": "C:\\windows\\explorer.exe"
+            },
+            {
+              "@Name": "TargetProcessGUID",
+              "#text": "{00247c92-858e-5f7b-0000-00105241202b}"
+            },
+            {
+              "@Name": "TargetProcessId",
+              "#text": "18404"
+            },
+            {
+              "@Name": "TargetImage",
+              "#text": "C:\\windows\\system32\\taskmgr.exe"
+            },
+            {
+              "@Name": "GrantedAccess",
+              "#text": "0x12367b"
+            },
+            {
+              "@Name": "CallTrace",
+              "#text": "C:\\windows\\SYSTEM32\\ntdll.dll+9f9c4|C:\\windows\\System32\\KERNELBASE.dll+f8af6|C:\\windows\\explorer.exe+33be5|C:\\windows\\explorer.exe+31288|C:\\windows\\explorer.exe+316f2|C:\\windows\\explorer.exe+1dea1|C:\\windows\\explorer.exe+1e070|C:\\windows\\explorer.exe+428d2|C:\\windows\\SYSTEM32\\VCRUNTIME140D.dll+1be5b|C:\\windows\\explorer.exe+3dcd6|C:\\windows\\SYSTEM32\\ntdll.dll+a11cf|C:\\windows\\SYSTEM32\\ntdll.dll+6a209|C:\\windows\\SYSTEM32\\ntdll.dll+9fe3e|C:\\windows\\explorer.exe+1d29d|C:\\windows\\System32\\KERNEL32.DLL+17bd4|C:\\windows\\SYSTEM32\\ntdll.dll+6ce51"
+            }
+          ]
+        }
+      },
+      {
+        "@xmlns": "http://schemas.microsoft.com/win/2004/08/events/event",
+        "System": {
+          "Provider": {
+            "@Name": "Microsoft-Windows-Sysmon",
+            "@Guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}"
+          },
+          "EventID": "1",
+          "Version": "5",
+          "Level": "4",
+          "Task": "1",
+          "Opcode": "0",
+          "Keywords": "0x8000000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2020-10-05T20:43:58.4513146Z"
+          },
+          "EventRecordID": "2164892",
+          "Correlation": null,
+          "Execution": {
+            "@ProcessID": "5424",
+            "@ThreadID": "6708"
+          },
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "Computer": "LAPTOP-JU4M3I0E",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "RuleName"
+            },
+            {
+              "@Name": "UtcTime",
+              "#text": "2020-10-05 20:43:58.450"
+            },
+            {
+              "@Name": "ProcessGuid",
+              "#text": "{00247c92-858e-5f7b-0000-0010e741202b}"
+            },
+            {
+              "@Name": "ProcessId",
+              "#text": "6636"
+            },
+            {
+              "@Name": "Image",
+              "#text": "C:\\Windows\\System32\\cmd.exe"
+            },
+            {
+              "@Name": "FileVersion",
+              "#text": "10.0.18362.449 (WinBuild.160101.0800)"
+            },
+            {
+              "@Name": "Description",
+              "#text": "Windows Command Processor"
+            },
+            {
+              "@Name": "Product",
+              "#text": "Microsoft\u00ab Windows\u00ab Operating System"
+            },
+            {
+              "@Name": "Company",
+              "#text": "Microsoft Corporation"
+            },
+            {
+              "@Name": "OriginalFileName",
+              "#text": "Cmd.Exe"
+            },
+            {
+              "@Name": "CommandLine",
+              "#text": "cmd.exe"
+            },
+            {
+              "@Name": "CurrentDirectory",
+              "#text": "C:\\windows\\"
+            },
+            {
+              "@Name": "User",
+              "#text": "LAPTOP-JU4M3I0E\\bouss"
+            },
+            {
+              "@Name": "LogonGuid",
+              "#text": "{00247c92-8c36-5f75-0000-002034e39103}"
+            },
+            {
+              "@Name": "LogonId",
+              "#text": "0x391e334"
+            },
+            {
+              "@Name": "TerminalSessionId",
+              "#text": "2"
+            },
+            {
+              "@Name": "IntegrityLevel",
+              "#text": "High"
+            },
+            {
+              "@Name": "Hashes",
+              "#text": "SHA1=8DCA9749CD48D286950E7A9FA1088C937CBCCAD4,MD5=D7AB69FAD18D4A643D84A271DFC0DBDF,SHA256=FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5,IMPHASH=272245E2988E1E430500B852C4FB5E18"
+            },
+            {
+              "@Name": "ParentProcessGuid",
+              "#text": "{00247c92-858e-5f7b-0000-00105241202b}"
+            },
+            {
+              "@Name": "ParentProcessId",
+              "#text": "18404"
+            },
+            {
+              "@Name": "ParentImage",
+              "#text": "C:\\Windows\\System32\\Taskmgr.exe"
+            },
+            {
+              "@Name": "ParentCommandLine",
+              "#text": "C:\\windows\\system32\\taskmgr.exe"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

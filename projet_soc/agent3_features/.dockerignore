@@ -1,0 +1,16 @@
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+output/
+logs/
+*.parquet
+*.pkl
+*.log
+*.png
+.git/
+.gitignore
+.vscode/
+*.md

@@ -1,0 +1,64 @@
+version: "3.8"
+
+# =============================================================
+# SOC PROJECT — Apache Kafka KRaft (sans Zookeeper)
+# Image officielle apache/kafka:latest (mode KRaft natif)
+# Topics créés par start_kafka.ps1 / start_kafka.sh
+# =============================================================
+
+services:
+  kafka:
+    image: apache/kafka:latest
+    container_name: soc-kafka-kraft
+    hostname: kafka
+    ports:
+      - "9092:9092"
+      - "9093:9093"
+    environment:
+      # ── Identité du nœud KRaft ─────────────────────────────
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+
+      # ── Réseau ────────────────────────────────────────────
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://kafka:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+
+      # ── Quorum KRaft (mono-nœud) ──────────────────────────
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+
+      # ── Réplication / Topic defaults ──────────────────────
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 1
+      KAFKA_NUM_PARTITIONS: 6
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+
+      # ── Rétention / Performances ──────────────────────────
+      KAFKA_LOG_RETENTION_HOURS: 168
+      KAFKA_LOG_SEGMENT_BYTES: 536870912
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG4J_ROOT_LOGLEVEL: WARN
+
+      # ── Initialisation KRaft (storage format auto) ────────
+      CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
+
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1 || exit 1"
+      interval: 15s
+      timeout: 10s
+      retries: 12
+      start_period: 30s
+
+    restart: unless-stopped
+
+volumes:
+  kafka_data:
+    driver: local

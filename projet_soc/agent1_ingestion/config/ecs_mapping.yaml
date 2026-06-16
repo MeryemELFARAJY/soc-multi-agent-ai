@@ -1,0 +1,272 @@
+# Mapping des champs sources vers le schéma ECS (Elastic Common Schema)
+# https://www.elastic.co/guide/en/ecs/current/index.html
+
+ecs_schema:
+  # Timestamp normalisé
+  "@timestamp":
+    type: "datetime"
+    format: "ISO8601"
+    timezone: "UTC"
+    required: true
+    
+  # Identifiants
+  log_id:
+    type: "string"
+    generator: "md5_hash"
+    description: "ID unique pour déduplication"
+    
+  # Source
+  source:
+    ip:
+      type: "ip"
+      validation: "regex|range"
+      aliases: ["src_ip", "source_ip", "src", "source_address", "src_addr", "client_ip", "ip_src"]
+    port:
+      type: "integer"
+      range: [0, 65535]
+      aliases: ["src_port", "source_port", "client_port", "sport"]
+    domain:
+      type: "string"
+      aliases: ["src_domain", "source_domain", "src_hostname"]
+    geo:
+      country_name:
+        type: "string"
+      city_name:
+        type: "string"
+      location:
+        lat: { type: "float" }
+        lon: { type: "float" }
+        
+  # Destination
+  destination:
+    ip:
+      type: "ip"
+      validation: "regex|range"
+      aliases: ["dst_ip", "dest_ip", "destination_ip", "dst", "dest", "dst_addr", "dest_address", "server_ip", "ip_dst"]
+    port:
+      type: "integer"
+      range: [0, 65535]
+      aliases: ["dst_port", "dest_port", "destination_port", "server_port", "dport"]
+    domain:
+      type: "string"
+      aliases: ["dst_domain", "dest_domain", "dst_hostname", "dest_hostname"]
+      
+  # Network
+  network:
+    protocol:
+      type: "string"
+      enum: ["tcp", "udp", "icmp", "http", "https", "dns", "ssh", "ftp", "smtp", "tls", "unknown"]
+      aliases: ["proto", "protocol", "transport", "ip_protocol"]
+    bytes:
+      type: "integer"
+      aliases: ["bytes", "network_bytes", "traffic_bytes"]
+    packets:
+      type: "integer"
+      aliases: ["packets", "network_packets"]
+    direction:
+      type: "string"
+      enum: ["inbound", "outbound", "internal", "external", "unknown"]
+      
+  # Event
+  event:
+    category:
+      type: "string"
+      enum: ["authentication", "configuration", "database", "driver", "email", "file", "host", "iam", "intrusion_detection", "malware", "network", "package", "process", "registry", "session", "threat", "vulnerability", "web"]
+      aliases: ["category", "event_category", "log_type", "type"]
+    action:
+      type: "string"
+      aliases: ["action", "event_action", "activity"]
+    outcome:
+      type: "string"
+      enum: ["success", "failure", "unknown"]
+      aliases: ["status", "result", "outcome", "event_outcome"]
+    severity:
+      type: "integer"
+      range: [0, 100]
+      aliases: ["severity", "level", "priority", "event_severity"]
+    risk_score:
+      type: "float"
+      range: [0.0, 100.0]
+      
+  # User
+  user:
+    name:
+      type: "string"
+      aliases: ["user", "username", "user_name", "account", "login", "src_user"]
+    domain:
+      type: "string"
+      aliases: ["user_domain", "account_domain"]
+    id:
+      type: "string"
+      aliases: ["user_id", "uid", "sid"]
+      
+  # Host
+  host:
+    name:
+      type: "string"
+      aliases: ["hostname", "host", "host_name", "computer_name", "machine_name"]
+    ip:
+      type: "ip"
+      aliases: ["host_ip", "local_ip", "internal_ip"]
+    os:
+      name:
+        type: "string"
+        aliases: ["os", "operating_system", "platform"]
+        
+  # File
+  file:
+    name:
+      type: "string"
+      aliases: ["filename", "file_name", "filepath", "file_path"]
+    hash:
+      md5:
+        type: "string"
+      sha256:
+        type: "string"
+    size:
+      type: "integer"
+      
+  # Process
+  process:
+    name:
+      type: "string"
+      aliases: ["process", "process_name", "exe", "executable"]
+    pid:
+      type: "integer"
+      aliases: ["pid", "process_id"]
+    command_line:
+      type: "string"
+      aliases: ["cmdline", "command_line", "command"]
+      
+  # Threat - champs de sécurité ajoutés
+  threat:
+    mitre:
+      tactic:
+        type: "array"
+        enum: ["Initial Access", "Execution", "Persistence", "Privilege Escalation", "Defense Evasion", "Credential Access", "Discovery", "Lateral Movement", "Collection", "Command and Control", "Exfiltration", "Impact"]
+        aliases: ["mitre_tactic", "tactic", "attack_tactic"]
+      technique:
+        type: "array"
+        aliases: ["mitre_technique", "technique", "attack_technique"]
+      technique_id:
+        type: "array"
+        aliases: ["mitre_id", "technique_id", "attack_id"]
+    indicator:
+      type:
+        type: "string"
+        enum: ["ip", "domain", "url", "hash", "email", "file", "certificate", "ja3", "unknown"]
+        aliases: ["indicator_type", "ioc_type"]
+      value:
+        type: "string"
+        aliases: ["indicator", "ioc", "ioc_value"]
+    confidence:
+      type: "float"
+      range: [0.0, 100.0]
+      aliases: ["confidence", "threat_confidence", "score"]
+      
+  # Source du log (métadonnées)
+  source_original:
+    tool:
+      type: "string"
+      description: "Outil d'origine (splunk, qradar, etc.)"
+    format:
+      type: "string"
+      enum: ["json", "csv", "syslog", "cef", "xml", "txt", "unknown"]
+    filename:
+      type: "string"
+    raw_log:
+      type: "string"
+      description: "Log brut original"
+
+# Mapping spécifique par source
+source_mappings:
+  splunk:
+    "_time": "@timestamp"
+    "src": "source.ip"
+    "dest": "destination.ip"
+    "sourcetype": "event.category"
+    "action": "event.action"
+    "status": "event.outcome"
+    "user": "user.name"
+    "host": "host.name"
+    "src_port": "source.port"
+    "dest_port": "destination.port"
+    "protocol": "network.protocol"
+    "severity": "event.severity"
+    
+  qradar:
+    "devicetime": "@timestamp"
+    "sourceip": "source.ip"
+    "destinationip": "destination.ip"
+    "sourceport": "source.port"
+    "destinationport": "destination.port"
+    "protocol": "network.protocol"
+    "category": "event.category"
+    "username": "user.name"
+    "hostname": "host.name"
+    "severity": "event.severity"
+    "cre_eventlist": "event.action"
+    
+  sentinel:
+    "TimeGenerated": "@timestamp"
+    "SrcIp": "source.ip"
+    "DstIp": "destination.ip"
+    "SrcPort": "source.port"
+    "DstPort": "destination.port"
+    "Protocol": "network.protocol"
+    "Activity": "event.action"
+    "ResultType": "event.outcome"
+    "SubjectUserName": "user.name"
+    "Computer": "host.name"
+    "SeverityLevel": "event.severity"
+    
+  elastic:
+    "@timestamp": "@timestamp"
+    "source.ip": "source.ip"
+    "destination.ip": "destination.ip"
+    "source.port": "source.port"
+    "destination.port": "destination.port"
+    "network.protocol": "network.protocol"
+    "event.category": "event.category"
+    "event.action": "event.action"
+    "event.outcome": "event.outcome"
+    "user.name": "user.name"
+    "host.name": "host.name"
+    
+  logrhythm:
+    "dtg": "@timestamp"
+    "SrcIP": "source.ip"
+    "DstIP": "destination.ip"
+    "SrcPort": "source.port"
+    "DstPort": "destination.port"
+    "Proto": "network.protocol"
+    "LogType": "event.category"
+    "Message": "event.action"
+    "Status": "event.outcome"
+    "UserName": "user.name"
+    "HostName": "host.name"
+    "Severity": "event.severity"
+    
+  darkweb:
+    "date": "@timestamp"
+    "indicator": "threat.indicator.value"
+    "type": "threat.indicator.type"
+    "source": "threat.indicator.value"
+    "confidence": "threat.confidence"
+    "mitre_tactic": "threat.mitre.tactic"
+    "mitre_technique": "threat.mitre.technique"
+    
+  breach:
+    "breach_date": "@timestamp"
+    "email": "threat.indicator.value"
+    "domain": "destination.domain"
+    "password_hash": "file.hash.sha256"
+    "data_types": "event.category"
+    
+  cti:
+    "created": "@timestamp"
+    "indicator": "threat.indicator.value"
+    "type": "threat.indicator.type"
+    "confidence_score": "threat.confidence"
+    "mitre_tactic": "threat.mitre.tactic"
+    "mitre_technique_id": "threat.mitre.technique_id"

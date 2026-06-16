@@ -1,0 +1,89 @@
+# Configuration des sources de données pour Agent 1
+sources:
+  siem:
+    directory: "./data/siem"
+    file_patterns: ["*.json"]
+    parser: "elastic"
+    priority: 1
+    description: "SIEM logs (Elastic ECS format, nested JSON/NDJSON)"
+
+  darkweb:
+    directory: "./data/darkweb"
+    file_patterns: ["*.json", "*.csv", "*.txt", "*.log"]
+    parser: "darkweb"
+    priority: 3
+    description: "Dark Web intelligence feeds (DarkOwl, Webz)"
+    
+  breach:
+    directory: "./data/breach"
+    file_patterns: ["*.json", "*.csv", "*.txt", "*.log"]
+    parser: "breach"
+    priority: 2
+    description: "Breach databases (HaveIBeenPwned)"
+    
+  cti:
+    directory: "./data/cti"
+    file_patterns: ["*.json", "*.csv", "*.txt", "*.log"]
+    parser: "cti"
+    priority: 4
+    description: "CTI/OSINT (MITRE, AbuseIPDB)"
+    
+  splunk:
+    directory: "./data/splunk"
+    file_patterns: ["*.json", "*.csv", "*.txt", "*.log"]
+    parser: "splunk"
+    priority: 1
+    description: "Splunk SIEM logs"
+    
+  qradar:
+    directory: "./data/qradar"
+    file_patterns: ["*.json", "*.csv", "*.txt", "*.log"]
+    parser: "qradar"
+    priority: 1
+    description: "IBM QRadar logs"
+    
+  sentinel:
+    directory: "./data/sentinel"
+    file_patterns: ["*.json", "*.csv", "*.txt", "*.log"]
+    parser: "sentinel"
+    priority: 1
+    description: "Microsoft Sentinel logs"
+    
+  elastic:
+    directory: "./data/elastic"
+    file_patterns: ["*.json", "*.csv", "*.txt", "*.log"]
+    parser: "elastic"
+    priority: 1
+    description: "Elastic SIEM logs"
+    
+  logrhythm:
+    directory: "./data/logrhythm"
+    file_patterns: ["*.json", "*.csv", "*.txt", "*.log"]
+    parser: "logrhythm"
+    priority: 1
+    description: "LogRhythm logs (CEF/XML)"
+
+kafka:
+  bootstrap_servers: "localhost:9092"
+  topic_prefix: "soc-"
+  topics:
+    raw: "soc-raw-logs"
+    parsed: "soc-parsed-ecs"
+    error: "soc-parsing-errors"
+  producer_config:
+    acks: "all"
+    compression_type: "snappy"
+    linger_ms: 10
+    batch_size: 16384
+    max_request_size: 1048576
+
+output:
+  parquet_path: "./output/agent1_parsed"
+  compression: "snappy"
+  row_group_size: 100000
+  partition_by: ["source.tool", "event.category"]
+
+validation:
+  strict_mode: false
+  log_invalid: true
+  max_errors_per_file: 100

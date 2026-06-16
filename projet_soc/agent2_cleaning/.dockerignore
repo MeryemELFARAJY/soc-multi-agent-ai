@@ -1,0 +1,34 @@
+# ── Python cache ──────────────────────────────────────────
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ── Virtual environments ──────────────────────────────────
+venv/
+.venv/
+env/
+
+# ── Runtime-generated output (mounted as Docker volume) ───
+output/
+logs/
+
+# ── Large generated files ─────────────────────────────────
+*.parquet
+*.log
+*.png
+# *.txt exclu sauf requirements.txt (nécessaire au build)
+*.txt
+!requirements.txt
+
+# ── Git / editor ──────────────────────────────────────────
+.git/
+.gitignore
+.vscode/
+.idea/
+*.md
+
+# ── OS ────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db

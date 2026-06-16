@@ -1,0 +1,32 @@
+# ── Python cache ──────────────────────────────────────────
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ── Virtual environments ──────────────────────────────────
+venv/
+.venv/
+env/
+.env/
+
+# ── Runtime-generated output (mounted as volume) ──────────
+output/
+logs/
+
+# ── Large generated files ─────────────────────────────────
+*.parquet
+*.log
+
+# ── Git / editor ──────────────────────────────────────────
+.git/
+.gitignore
+.gitattributes
+.vscode/
+.idea/
+*.md
+
+# ── OS ────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db

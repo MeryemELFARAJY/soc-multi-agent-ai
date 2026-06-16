@@ -1,0 +1,48 @@
+# Python venv — exclure l'environnement virtuel uniquement
+venv/
+Lib/
+Scripts/
+Include/
+share/
+etc/
+pyvenv.cfg
+
+# Cache Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+pyrightconfig.json
+
+# Outputs générés (trop volumineux)
+*/output/
+output/
+outputs/
+
+# Données brutes lourdes
+agent1_ingestion/datas/EDR-IDS/*.csv
+agent1_ingestion/datas/SIEM/synthetic_soc_logs.json
+agent1_ingestion/logs/
+
+# Données CTI sensibles
+agent1_ingestion/datas/Breach_DB/
+agent1_ingestion/datas/Dark_Web/
+agent1_ingestion/datas/Cti/
+
+# Fichiers binaires / modèles
+*.parquet
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.npz
+*.npy
+*.pcap
+*.log
+abuseipdb_cache.json
+
+# Secrets
+.env
+*.key
+*.pem
